@@ -46,7 +46,8 @@ public final class TfMixinsConfig
             "snapshot, which re-saves the whole container on every call (plugins call it per click)."),
         VANISH("vanish",
             "Hides players from vanilla selectors and names (@p, @a, a name, ...) and from spectator",
-            "teleports when the player can't see them, so vanished admins can't be targeted or found.");
+            "teleports when the player can't see them, and keeps containers silent for vanished players",
+            "(no lid, sound, redstone, or sculk signal) while they can still take and put items.");
 
         private final String key;
         private final String[] help;

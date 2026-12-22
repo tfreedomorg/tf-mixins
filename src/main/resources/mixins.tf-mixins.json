@@ -43,6 +43,8 @@
     "network.ItemStackCreativeCodecMixin",
     "network.CreativeSlotGuardMixin",
     "vanish.EntitySelectorMixin",
-    "vanish.SpectatorTeleportMixin"
+    "vanish.SpectatorTeleportMixin",
+    "vanish.ContainerOpenersCounterMixin",
+    "vanish.ShulkerBoxMixin"
   ]
 }
