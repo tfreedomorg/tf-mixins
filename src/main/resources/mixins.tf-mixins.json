@@ -42,6 +42,7 @@
     "item.TagValueOutputListMixin",
     "network.ItemStackCreativeCodecMixin",
     "network.CreativeSlotGuardMixin",
-    "vanish.EntitySelectorMixin"
+    "vanish.EntitySelectorMixin",
+    "vanish.SpectatorTeleportMixin"
   ]
 }
