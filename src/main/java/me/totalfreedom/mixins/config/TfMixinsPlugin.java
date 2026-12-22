@@ -38,6 +38,7 @@ public final class TfMixinsPlugin implements IMixinConfigPlugin
             case "codec" -> Feature.DECODE_LIMITS;
             case "logging" -> Feature.LOG_LIMITS;
             case "fix" -> name.equals("BlockEntityOwnerMixin") ? Feature.LIVE_INVENTORY_HOLDER : null;
+            case "vanish" -> Feature.VANISH;
             case "network" -> switch (name)
             {
                 case "ItemStackCreativeCodecMixin", "CreativeSlotGuardMixin" -> Feature.CREATIVE_GUARD;

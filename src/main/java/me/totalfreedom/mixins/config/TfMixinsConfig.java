@@ -43,7 +43,10 @@ public final class TfMixinsConfig
             "hang the server while its error message is built."),
         LIVE_INVENTORY_HOLDER("live-inventory-holder",
             "Makes Inventory#getHolder() for block inventories return the live block instead of a",
-            "snapshot, which re-saves the whole container on every call (plugins call it per click).");
+            "snapshot, which re-saves the whole container on every call (plugins call it per click)."),
+        VANISH("vanish",
+            "Hides players from vanilla selectors and names (@p, @a, a name, ...) when the player",
+            "running the command can't see them, so vanished admins can't be targeted.");
 
         private final String key;
         private final String[] help;
