@@ -49,6 +49,9 @@
     "vanish.CommandFeedbackMixin",
     "vanish.TeamListMixin",
     "vanish.WaypointListMixin",
-    "vanish.TargetingConditionsMixin"
+    "vanish.TargetingConditionsMixin",
+    "vanish.SleepStatusMixin",
+    "vanish.ScoreHolderArgumentMixin",
+    "vanish.HatToggleMixin"
   ]
 }
