@@ -45,6 +45,10 @@
     "vanish.EntitySelectorMixin",
     "vanish.SpectatorTeleportMixin",
     "vanish.ContainerOpenersCounterMixin",
-    "vanish.ShulkerBoxMixin"
+    "vanish.ShulkerBoxMixin",
+    "vanish.CommandFeedbackMixin",
+    "vanish.TeamListMixin",
+    "vanish.WaypointListMixin",
+    "vanish.TargetingConditionsMixin"
   ]
 }
