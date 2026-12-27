@@ -6,12 +6,16 @@ import java.util.Optional;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import org.bukkit.command.CommandSender;
+import org.bukkit.command.ConsoleCommandSender;
+import org.bukkit.command.RemoteConsoleCommandSender;
+import org.bukkit.entity.Player;
 import org.bukkit.metadata.MetadataValue;
 
 /**
- * Asks Bukkit whether the player running a command can see an entity. Anything that isn't a
- * player is always visible, and so is everything to a source that isn't a player (console,
- * command blocks, functions), so only commands run by a player ever lose a target.
+ * Asks Bukkit whether whoever ran a command can see an entity. Anything that isn't a player is
+ * always visible. A sender that isn't a player sees everyone except vanished players, whom only
+ * the console and RCON see, so signs, lecterns, text displays, and command blocks can't reveal them.
  */
 public final class VanishVisibility
 {
@@ -22,9 +26,18 @@ public final class VanishVisibility
 
     public static boolean canSee(final CommandSourceStack source, final Entity target)
     {
-        return !(source.getEntity() instanceof ServerPlayer viewer)
-            || !(target instanceof ServerPlayer player)
-            || viewer.getBukkitEntity().canSee(player.getBukkitEntity());
+        if (!(target instanceof ServerPlayer player))
+            return true;
+
+        // The sender, not the source entity, so text resolved by signs, lecterns, and text displays
+        // can't see a vanished player, and /execute as keeps the eyes of whoever ran it
+        final CommandSender sender = source.getBukkitSender();
+        if (sender instanceof Player viewer)
+            return viewer.canSee(player.getBukkitEntity());
+
+        return !isVanished(player)
+            || sender instanceof ConsoleCommandSender
+            || sender instanceof RemoteConsoleCommandSender;
     }
 
     public static <T extends Entity> List<T> visibleTo(final CommandSourceStack source, final List<T> found)
